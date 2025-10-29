@@ -1,0 +1,554 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    font-family: Arial, sans-serif;
+}
+
+
+.navbar {
+    background-color: transparent;
+    box-shadow: none;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+/* Class that will be added when scrolling */
+.navbar.scrolled {
+    background-color: rgba(86, 24, 0, 0.89); 
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+/* Initial state - transparent navbar */
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: white; /* White for transparent background */
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+/* Scrolled state - colored navbar */
+.navbar.scrolled .logo {
+    color: #fff; /* Your main color */
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+}
+
+.nav-item {
+    margin-left: 30px;
+    align-content: center;
+}
+
+/* Initial state - transparent navbar links */
+.profile-btn{
+    text-decoration: none;
+    background-color: #ff4800;
+    color: white;
+    /*Whitefortransparentbackground*/font-weight: 500;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 10px 15px;
+    border-radius: 8px;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    -ms-border-radius: 8px;
+    -o-border-radius: 8px;
+}
+
+/* Scrolled state - colored navbar links */
+.navbar.scrolled .nav-link {
+    color: #ffffff;
+}
+
+.profile-btn:hover {
+    background-color: #c63800;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*--------------*/
+/*--End of nav--*/
+/*--------------*/
+
+
+
+
+
+
+
+
+
+.container-wrapper {
+    height: auto;
+    width: 100%;
+    display: block;
+}
+
+.greet-cont {
+    display: flex;
+    width: 100%;
+    background-image: url(../images/library.jpg);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+}
+
+.greet-cont h1 {
+    color: white;
+    font-size: 3rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    max-width: 800px;
+    margin: 20% 0;
+    z-index: 2;
+}
+
+
+
+
+
+
+
+
+
+/*------------------*/
+/*--End of welcome--*/
+/*------------------*/
+
+
+
+
+
+
+.most-borrowed-cont {
+    height: auto;
+    justify-content: center;
+    align-items: center;
+    margin: 10vh 5vh;
+}
+
+.most-borrowed-cont h1 {
+    color: #561900;
+    text-align: center;
+}
+
+.book-list-cont{
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px 0;
+    margin-top: 40px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    white-space: nowrap;
+}
+
+.book-list-cont::-webkit-scrollbar {
+    display: none;
+}
+
+.card-cont {
+    width: 300px;
+    height: fit-content;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+    overflow: hidden;/*biargambarnyagkkeluarkeluar*/
+    border-radius: 20px;
+    -webkit-border-radius: 20px;
+    -moz-border-radius: 20px;
+    -ms-border-radius: 20px;
+    -o-border-radius: 20px;
+    flex-shrink: 0;
+}
+
+.card-body {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.card-cont img {
+    width: 100%;
+    height: 60%;
+    display: block;
+}
+
+.card-body h3 {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    line-height: 1.4;
+    margin: 0;
+    color: rgb(0, 0, 0);
+}
+
+.sub-title {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    line-height: 1.4;
+    margin: 0;
+    font-size: small;
+    color: rgb(116, 116, 116);
+}
+
+.rent-btn {
+    background: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-top: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.rent-btn:hover {
+    background: #218838;
+}
+
+
+
+
+
+
+
+/*------------------------*/
+/*--End of most borrowed--*/
+/*------------------------*/
+
+
+
+
+
+
+
+
+.Book-cont {
+    margin: 10vh 5vh;
+}
+
+.Book-cont h1{
+    color: #561900;
+    text-align: center;
+}
+
+.search-container {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.search-bar {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+}
+
+.search-input {
+    flex: 1;
+    padding: 12px 20px;
+    border: 2px solid #e1e1e1;
+    border-right: none;
+    border-radius: 25px 0 0 25px;
+    outline: none;
+    font-size: 16px;
+}
+
+.search-input:focus {
+    border-color: #561900;
+}
+
+.search-btn {
+    background: #932a00;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 0 25px 25px 0;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease;
+}
+
+.search-btn:hover {
+    background: #561900;
+}
+
+.book-list {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.no-match {
+    margin: 20vh 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+/*---------------------------*/
+/*--End of most search book--*/
+/*---------------------------*/
+
+
+
+
+
+
+
+
+
+
+
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #666;
+    z-index: 10;
+}
+
+.close-btn:hover {
+    color: #000;
+}
+
+.modal-body {
+    display: flex;
+    padding: 30px;
+    gap: 25px;
+}
+
+.modal-book-cover {
+    flex: 0 0 180px;
+}
+
+.modal-book-cover img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.modal-book-details {
+    flex: 1;
+}
+
+.modal-book-details h2 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.modal-book-details > p {
+    margin: 0 0 20px 0;
+    color: #666;
+    font-style: italic;
+}
+
+.book-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.info-item strong {
+    color: #561900;
+    font-size: 0.9rem;
+}
+
+.info-item span {
+    color: #333;
+    font-weight: 500;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.confirm-rent-btn {
+    background: #28a745;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    flex: 1;
+}
+
+.confirm-rent-btn:hover {
+    background: #218838;
+}
+
+.cancel-btn {
+    background: #6c757d;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    flex: 1;
+}
+
+.cancel-btn:hover {
+    background: #545b62;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .modal-body {
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    .modal-book-cover {
+        flex: none;
+        text-align: center;
+    }
+    
+    .modal-book-cover img {
+        max-width: 150px;
+    }
+    
+    .book-info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+    }
+}
+
+
+
+
+
+
+.alert {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        
