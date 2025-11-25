@@ -7,7 +7,7 @@ on:
 
 jobs:
   deploy:
-    runs-on: mal-pc
+    runs-on: [self-hosted, macOS, mal-pc]
 
     steps:
       - name: Test version
