@@ -17,7 +17,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Configure Docker to not use keychain
+      - name: Configure Docker credentials
         run: |
           mkdir -p ~/.docker
           echo '{"credsStore":""}' > ~/.docker/config.json
