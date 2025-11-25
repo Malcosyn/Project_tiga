@@ -17,11 +17,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      # 2. Set up Docker (optional kalau docker belum jalan)
-      - name: Ensure Docker is running
-        run: |
-          service docker start || true
-
       # 3. Show docker info
       - name: Docker info
         run: docker info
