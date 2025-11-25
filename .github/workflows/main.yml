@@ -17,6 +17,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
+      - name: Setup Docker credential helper
+        run: |
+          docker config --credential-osxkeychain
+
       # 3. Show docker info
       - name: Docker info
         run: docker info
