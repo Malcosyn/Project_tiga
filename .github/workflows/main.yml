@@ -17,8 +17,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Skip Docker login
-        run: echo "Using public Docker images, no login required"
+      - name: Unlock keychain
+        run: security -v unlock-keychain ~/Library/Keychains/login.keychain-db
 
       # 3. Show docker info
       - name: Docker info
