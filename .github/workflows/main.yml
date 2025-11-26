@@ -18,7 +18,9 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Unlock keychain
-        run: security -v unlock-keychain ~/Library/Keychains/login.keychain-db
+        run: |
+          security -v unlock-keychain -p "${{ secrets.KEYCHAIN_PASSWORD }}" ~/Library/Keychains/login.keychain-db
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "${{ secrets.KEYCHAIN_PASSWORD }}" ~/Library/Keychains/login.keychain-db
 
       # 3. Show docker info
       - name: Docker info
