@@ -17,17 +17,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
-      - name: Configure Docker to not use keychain
-        run: |
-          mkdir -p ~/.docker
-          echo '{"credsStore":"", "credStore":""}' > ~/.docker/config.json
-          # Alternative: remove credential store entirely
-          docker config --credential-osxkeychain=false || true
-
-      # 🔥 FIX: Use alternative login approach
-      - name: Login to Docker Hub
-        run: |
-          echo ${{ secrets.DOCKERHUB_TOKEN }} | docker login -u ${{ secrets.DOCKERHUB_USERNAME }} --password-stdin
+      - name: Skip Docker login
+        run: echo "Using public Docker images, no login required"
 
       # 3. Show docker info
       - name: Docker info
